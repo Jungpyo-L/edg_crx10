@@ -1,0 +1,14 @@
+# Default joint positions at mock startup (radians).
+# Used by crx_control.launch.py -> crx10ia_cell.urdf.xacro (GenericSystem initial_value).
+# Also used by Crx10Helper.go_to_default_joints().
+#
+# Keep in sync with:
+#   - fanuc_moveit_config SRDF group_state name="default"
+#   - config/default_flange_pose.yaml (joints section; regenerate with capture_default_pose)
+
+J1: 0.0
+J2: 0.0
+J3: 0.0
+J4: 0.0
+J5: -1.5708
+J6: 0.0

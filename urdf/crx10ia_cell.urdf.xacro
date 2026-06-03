@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<!-- EDG CRX10 cell: robot mounted on 8x8 plate at top-left table corner. -->
+<!-- Keep mount xyz in sync with robot_mount in config/cell_environment.yaml -->
+<!-- Startup joint angles: config/initial_joint_positions.yaml -->
+<robot name="crx10ia" xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <xacro:arg name="robot_ip" default="192.168.1.100"/>
+  <xacro:arg name="rmi_port" default="16001"/>
+  <xacro:arg name="stream_motion_port" default="60015"/>
+  <xacro:arg name="gpio_configuration" default=""/>
+  <xacro:arg name="payload_schedule" default="1"/>
+  <xacro:arg name="out_cmd_interp_buff_target" default="8"/>
+  <xacro:arg name="force_sensor_type" default="1"/>
+  <xacro:arg name="use_mock" default="false"/>
+  <xacro:arg name="initial_j1" default="0.0"/>
+  <xacro:arg name="initial_j2" default="0.0"/>
+  <xacro:arg name="initial_j3" default="0.0"/>
+  <xacro:arg name="initial_j4" default="0.0"/>
+  <xacro:arg name="initial_j5" default="-1.5708"/>
+  <xacro:arg name="initial_j6" default="0.0"/>
+
+  <xacro:include filename="$(find fanuc_crx_description)/urdf/crx10ia_urdf_macro.xacro"/>
+  <xacro:if value="$(arg use_mock)">
+    <xacro:include filename="$(find edg_crx10)/urdf/crx10ia_cell_mock_ros2_control.xacro"/>
+  </xacro:if>
+  <xacro:unless value="$(arg use_mock)">
+    <xacro:include filename="$(find fanuc_hardware_interface)/config/crx_physical_ros2_control_macro.xacro"/>
+  </xacro:unless>
+
+  <link name="world"/>
+  <link name="end_effector"/>
+  <xacro:crx10ia parent="world" child="end_effector">
+    <!-- Plate center (-X, +Y), base_link on plate top (7/8 in plate thickness). -->
+    <origin xyz="-0.4825 0.3175 0.022225" rpy="0 0 0"/>
+  </xacro:crx10ia>
+
+  <xacro:if value="$(arg use_mock)">
+    <xacro:crx_control
+      name="crx10ia"
+      initial_j1="$(arg initial_j1)"
+      initial_j2="$(arg initial_j2)"
+      initial_j3="$(arg initial_j3)"
+      initial_j4="$(arg initial_j4)"
+      initial_j5="$(arg initial_j5)"
+      initial_j6="$(arg initial_j6)"
+    />
+  </xacro:if>
+  <xacro:unless value="$(arg use_mock)">
+    <xacro:crx_control name="crx10ia"/>
+  </xacro:unless>
+</robot>

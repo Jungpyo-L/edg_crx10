@@ -1,0 +1,38 @@
+/**:
+  ros__parameters:
+    moveit_servo:
+      enable_parameter_update: true
+      command_in_type: speed_units
+      scale:
+        linear: 0.25
+        rotational: 0.5
+        joint: 0.5
+      override_velocity_scaling_factor: 0.4
+      publish_period: 0.01
+      max_expected_latency: 0.1
+      command_out_type: trajectory_msgs/JointTrajectory
+      publish_joint_positions: true
+      publish_joint_velocities: true
+      publish_joint_accelerations: false
+      use_smoothing: true
+      smoothing_filter_plugin_name: online_signal_smoothing::ButterworthFilterPlugin
+      acceleration_filter_update_period: 0.01
+      move_group_name: manipulator
+      acceleration_filter_planning_group_name: manipulator
+      is_primary_planning_scene_monitor: false
+      monitored_planning_scene_topic: /monitored_planning_scene
+      incoming_command_timeout: 0.1
+      lower_singularity_threshold: 30.0
+      hard_stop_singularity_threshold: 50.0
+      joint_limit_margins: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      cartesian_command_in_topic: ~/delta_twist_cmds
+      pose_command_in_topic: ~/pose_target_cmds
+      joint_command_in_topic: ~/delta_joint_cmds
+      joint_topic: /joint_states
+      status_topic: ~/status
+      command_out_topic: /joint_trajectory_controller/joint_trajectory
+      check_collisions: true
+      check_octomap_collisions: false
+      collision_check_rate: 10.0
+      self_collision_proximity_threshold: 0.006
+      scene_collision_proximity_threshold: 0.02

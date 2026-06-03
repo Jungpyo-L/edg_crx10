@@ -1,0 +1,13 @@
+# Fixed transform from flange to TCP (tool tip), expressed in the flange frame.
+#
+# Crx10Helper (pose_frame='tcp', default) treats all user poses as TCP in base_link
+# and converts to flange for MoveIt. Edit position/orientation to match your tool.
+#
+# Example: TCP 100 mm along flange +Z
+#   position: [0.0, 0.0, 0.10]
+#   orientation: [0.0, 0.0, 0.0, 1.0]
+#
+# Identity (below) means TCP = flange (no offset).
+
+position: [0.0, 0.0, 0.0]
+orientation: [0.0, 0.0, 0.0, 1.0]

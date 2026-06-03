@@ -1,0 +1,17 @@
+# Default flange pose in base_link at the cell home configuration.
+# Keep joints in sync with config/initial_joint_positions.yaml and SRDF default.
+# Regenerate after changing home joints:
+#   ros2 run edg_crx10 capture_default_pose --output src/edg_crx10/config/default_flange_pose.yaml
+
+frame_id: base_link
+position: [0.5399994122871834, -0.15, 0.6250000000010794]
+orientation: [0.0, 0.7071080798594738, 0.0, 0.7071054825112362]
+euler_xyz_rad: [3.141592653589793, 1.570792653589793, 3.141592653589793]
+euler_xyz_deg: [180.0, 89.99978954085027, 180.0]
+joints:
+  J1: 0.0
+  J2: 0.0
+  J3: 0.0
+  J4: 0.0
+  J5: -1.5708
+  J6: 0.0

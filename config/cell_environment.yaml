@@ -1,0 +1,61 @@
+# Permanent MoveIt planning-scene geometry for the CRX10 cell.
+#
+# Frame: world (same as fanuc URDF / MoveIt virtual joint parent).
+# Convention: z=0 is the table TOP surface.
+#
+# Top view axes: +X = right, +Y = front, -X/+Y corner = top-left on drawing.
+# Mounting plate sits in the top-left corner of the table (-X, +Y), 1 in from edges.
+#
+# Inch conversions (exact): 1 in = 0.0254 m
+#   8 in plate   = 0.2032 m
+#   7/8 in thick = 0.022225 m
+#
+# Robot base_link mount (keep in sync with urdf/crx10ia_cell.urdf.xacro):
+robot_mount:
+  position: [-0.4825, 0.3175, 0.022225]
+  orientation: [0.0, 0.0, 0.0, 1.0]
+
+frame_id: world
+
+allowed_collisions:
+  # Not applied at runtime (see planning_scene.py). Documented pairs for future ACM merge:
+  - [base_link, table_top]
+  - [base_link, table_pedestal]
+  - [base_link, mounting_plate]
+
+objects:
+  # Table top: 48 in x 35 in x 4.5 in, top face at z=0.
+  - id: table_top
+    type: box
+    dimensions: [1.219, 0.889, 0.114]
+    color: [0.55, 0.55, 0.55, 1.0]
+    pose:
+      position: [0.0, 0.0, -0.057]
+      orientation: [0.0, 0.0, 0.0, 1.0]
+
+  - id: table_pedestal
+    type: box
+    dimensions: [1.219, 0.889, 0.8]
+    color: [0.45, 0.45, 0.45, 1.0]
+    pose:
+      position: [0.0, 0.0, -0.457]
+      orientation: [0.0, 0.0, 0.0, 1.0]
+
+  # 8 in x 8 in x 7/8 in plate, top-left corner (-X, +Y), 1 in margin from edges.
+  # center_x = -table_half_x + margin + plate_half = -0.6095 + 0.0254 + 0.1016 = -0.4825
+  # center_y =  table_half_y - margin - plate_half =  0.4445 - 0.0254 - 0.1016 =  0.3175
+  - id: mounting_plate
+    type: box
+    dimensions: [0.2032, 0.2032, 0.022225]
+    color: [0.65, 0.65, 0.65, 1.0]
+    pose:
+      position: [-0.4825, 0.3175, 0.0111125]
+      orientation: [0.0, 0.0, 0.0, 1.0]
+
+  - id: wall_back
+    type: box
+    dimensions: [2.6, 0.01, 2.5]
+    color: [0.5, 0.5, 0.5, 1.0]
+    pose:
+      position: [0.0, -0.4495, 0.4]
+      orientation: [0.0, 0.0, 0.0, 1.0]
